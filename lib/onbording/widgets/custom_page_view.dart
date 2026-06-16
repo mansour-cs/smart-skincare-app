@@ -29,8 +29,8 @@ class CustomPageView extends StatelessWidget {
         ),
         PageViewItem(
           image: 'assets/images/11.jpg',
-          title: 'Delivery Arrived',
-          subTitle: 'Your order has arrived at your place',
+          title: '',
+          subTitle: '',
         ),
       ],
     );

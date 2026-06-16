@@ -67,6 +67,7 @@ class _SplashBodyState extends State<SplashBody>
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(
+                          // ignore: deprecated_member_use
                           color: KL1.withOpacity(
                               0.6 * animationController.value),
                           blurRadius: 30 * animationController.value,

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/utils/size_config.dart';
+import 'package:flutter_application_1/auth/presentation/sing_up.dart';
 import 'package:flutter_application_1/core/utils/constens.dart';
+import 'package:get/get.dart';
 import 'package:flutter_application_1/auth/widgets/custom_text_field.dart';
 import 'package:flutter_application_1/auth/widgets/login_button.dart';
-import 'package:flutter_application_1/features/splash/presentation/splash_view.dart';
 import 'package:flutter_application_1/onbording/presentation/on_bording_body.dart';
-import 'package:get/get.dart';
 
 class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
@@ -17,48 +16,51 @@ class LoginViewBody extends StatefulWidget {
 class _LoginViewBodyState extends State<LoginViewBody> {
   bool showForm = false;
 
-  // Controllers
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig().init(context);
+    // 🔥 التعديل 1:
+    // أخذ أبعاد الشاشة مباشرة بدون SizeConfig
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
 
     return SingleChildScrollView(
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 400),
-        child: showForm ? _buildLoginForm() : _buildIntro(),
+        child: showForm
+            ? _buildLoginForm(width, height)
+            : _buildIntro(width, height),
+          
       ),
     );
   }
 
-  // الصفحة الأولى (الصورة + زر Login)
-  Widget _buildIntro() {
+  // الصفحة الأولى
+  Widget _buildIntro(double width, double height) {
     return Column(
       key: const ValueKey(1),
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: SizeConfig.defaultSize! * 10),
-
-        Image.asset(
-          LOGO,
-          height: SizeConfig.defaultSize! * 20,
-        ),
+        SizedBox(height: height * 0.1), // 🔥 التعديل 2: استخدام نسبة من الشاشة
 
         Text(
           "Welcome",
           style: TextStyle(
-            fontSize: SizeConfig.defaultSize! * 4,
+            fontSize:
+                width * 0.08, // 🔥 التعديل 3: حجم الخط يعتمد على عرض الشاشة
             fontWeight: FontWeight.bold,
             color: KL1,
           ),
         ),
 
-        SizedBox(height: SizeConfig.defaultSize! * 5),
+
+
+        SizedBox(height: height * 0.07),
 
         LoginButton(
-          text: "Login",
+          text: "Sign in",
           color: KL1,
           onTap: () {
             setState(() {
@@ -67,39 +69,34 @@ class _LoginViewBodyState extends State<LoginViewBody> {
           },
         ),
 
-        SizedBox(height: 20),
+        SizedBox(height: height * 0.03),
 
-        GestureDetector(
+        LoginButton(
+          color: KL1,
+
+          text: "Sign Up ",
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const SplashView()),
+              MaterialPageRoute(builder: (context) => SingUp()),
             );
           },
-          child: const Icon(
-            Icons.arrow_back,
-            color: Colors.blueAccent,
-            size: 30,
-          ),
+         
         ),
       ],
     );
   }
-
-  // الصفحة الثانية (حقول تسجيل الدخول)
-  Widget _buildLoginForm() {
+  // الصفحة الثانية (الفورم)
+  Widget _buildLoginForm(double width, double height) {
     return Padding(
       key: const ValueKey(2),
-      padding: EdgeInsets.all(SizeConfig.defaultSize! * 6),
+      padding: EdgeInsets.all(width * 0.08), // 🔥 التعديل 5: البادينغ ريسبونسيف
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CustomTextField(
-            label: "Email",
-            controller: emailController,
-          ),
+          CustomTextField(label: "Email", controller: emailController),
 
-          SizedBox(height: SizeConfig.defaultSize! * 2),
+          SizedBox(height: height * 0.02),
 
           CustomTextField(
             label: "Password",
@@ -107,26 +104,26 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             obscure: true,
           ),
 
-          SizedBox(height: SizeConfig.defaultSize! * 3),
+          SizedBox(height: height * 0.04),
 
           LoginButton(
             text: "Login",
             color: KL1,
-                  onTap: () {
-            // هون بعد التحقق من البيانات
-            // مثلاً إذا الإيميل والباسورد صح
-            if (emailController.text.isNotEmpty &&
-                passwordController.text.isNotEmpty) {
-              // انتقال للأون بوردينغ
-              Get.off(() => const OnBordingViewBody());
-            } else {
-              // عرض رسالة خطأ
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Please enter email and password")),
-              );
-            }
-          },
-        ),
+            onTap: () {
+              if (emailController.text.isNotEmpty &&
+                  passwordController.text.isNotEmpty) {
+                Get.off(() => const OnBordingViewBody());
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text("Please enter email and password"),
+                  ),
+                );
+              }
+            },
+          ),
+
+          SizedBox(height: height * 0.02),
 
           TextButton(
             onPressed: () {

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/auth/presentation/login_view.dart';
 import 'package:flutter_application_1/core/wedgits/custom_button.dart';
 import 'package:flutter_application_1/core/utils/constens.dart';
 import 'package:flutter_application_1/core/utils/size_config.dart';
 import 'package:flutter_application_1/onbording/widgets/custom_page_view.dart';
+import 'package:get/get.dart';
 
 class OnBordingViewBody extends StatefulWidget {
   const OnBordingViewBody({super.key});
@@ -51,7 +53,12 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
                   decoration: BoxDecoration(
                     color: currentPage == index
                         ? KL1
-                        : const Color.fromARGB(255, 255, 255, 255).withOpacity(0.4),
+                        : const Color.fromARGB(
+                            255,
+                            255,
+                            255,
+                            255,
+                          ).withOpacity(0.4),
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
@@ -61,7 +68,7 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
 
           // Skip Button
           Positioned(
-            top: MediaQuery.of(context).size.height * .1,
+            top: MediaQuery.of(context).size.height * 1 / 13,
             right: 30,
             child: Text(
               'Skip',
@@ -98,7 +105,7 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
             child: Opacity(
               opacity: 0.7,
               child: CustomGeneralButton(
-                text: 'NEXT',
+                text: currentPage == 2 ? 'START ' : 'NEXT',
                 onTap: () {
                   if (currentPage < 2) {
                     _controller.nextPage(
@@ -106,8 +113,14 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
                       curve: Curves.easeInOut,
                     );
                   } else {
-                    print("Go to Home Page");
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginView(),
+                      ),
+                    );
                   }
+                  
                 },
               ),
             ),
