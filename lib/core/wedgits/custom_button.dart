@@ -14,19 +14,18 @@ class CustomGeneralButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color.fromARGB(255, 176, 175, 175),
+        backgroundColor: const Color.fromARGB(255, 225, 223, 223),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 12,),
       ),
       onPressed: onTap,
       child: Text(
         text,
         style: const TextStyle(
-          fontSize: 18,
+          fontSize:15,
           fontWeight: FontWeight.bold,
-          color: Colors.black,
+          color: Color.fromARGB(255, 125, 4, 121),
         ),
       ),
     );

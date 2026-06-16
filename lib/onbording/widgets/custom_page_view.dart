@@ -18,12 +18,12 @@ class CustomPageView extends StatelessWidget {
       onPageChanged: onPageChanged,
       children: const [
         PageViewItem(
-          image: 'assets/images/ONb.png',
+          image: 'assets/images/makeup.png',
           title: 'مرحبا بك في تطبيق ماريّا',
           subTitle: 'اكتشفي أحدث صيحات المكياج والعناية بجمالك',
         ),
         PageViewItem(
-          image: 'assets/images/1222.jpg',
+          image: 'assets/images/skincare.jpg',
           title: 'Delivery on the way',
           subTitle: 'Get your order by speed delivery',
         ),

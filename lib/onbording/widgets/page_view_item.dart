@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/utils/constens.dart';
+import 'package:flutter_application_1/core/utils/size_config.dart';
 import 'package:flutter_application_1/core/wedgits/space_widjet.dart';
 
 class PageViewItem extends StatelessWidget {
-  const PageViewItem({super.key, this.title, this.subTitle, required this.image});
+  const PageViewItem({
+    super.key,
+    this.title,
+    this.subTitle,
+    required this.image,
+  });
 
   final String? title;
   final String? subTitle;
@@ -12,47 +17,55 @@ class PageViewItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
-      fit: StackFit.expand, // يخلي الصورة تاخد كل الخلفية
+      fit: StackFit.expand,
       children: [
-        // الخلفية (الصورة)
+        // الخلفية
         Image.asset(
           image,
-          fit: BoxFit.cover, // تغطي الشاشة كاملة
+          fit: BoxFit.cover,
         ),
 
-        // النصوص فوق الصورة
-        Column(
-          mainAxisAlignment: MainAxisAlignment.end, // يحط النصوص تحت
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (title != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  title!,
-                  style: const TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 22,
-                    color:Color.fromARGB(255, 104, 60, 100),
-                    fontWeight: FontWeight.bold,
-                  ),
+        // العنوان Positioned
+        if (title != null)
+          Positioned(
+            left: SizeConfig.defaultSize! * 10,
+            top: SizeConfig.defaultSize! *70,
+            child: Opacity(
+              opacity: 0.7,
+              child: Text(
+                title!,
+                style: const TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 22,
+                  color: Color.fromARGB(255, 3, 2, 3),
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            if (subTitle != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 50),
-                child: Text(
+            ),
+          ),
+
+        // النصوص السفلية
+        Positioned(
+          bottom: SizeConfig.defaultSize! * 4,
+              top: SizeConfig.defaultSize! *75,
+
+          left: 0,
+          right: 0,
+          child: Column(
+            children: [
+              if (subTitle != null)
+                Text(
                   subTitle!,
                   style: const TextStyle(
-                    fontWeight:FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                     fontFamily: 'Poppins',
                     fontSize: 16,
-                    color: Color.fromARGB(255, 220, 41, 202),
+                    color: Color.fromARGB(255, 137, 66, 130),
                   ),
                 ),
-              ),
-            const VerticalSpace(3),
-          ],
+              const VerticalSpace(3),
+            ],
+          ),
         ),
       ],
     );

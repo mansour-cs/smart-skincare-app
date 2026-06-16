@@ -15,15 +15,6 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
   final PageController _controller = PageController();
   int currentPage = 0;
 
-  // 🔥 1) قائمة النصوص حسب رقم الصفحة
-  // السبب: أسهل طريقة لتغيير النص بدون if كثيرة
-  List<String> buttonTexts = [
-   ' Face Creams',      // page 0
-    'Skin Care',   // page 1
-    'SERUM',           // page 2
-  ];
-  
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
@@ -41,13 +32,40 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
             },
           ),
 
+          // Dots
+          Positioned(
+            bottom: SizeConfig.defaultSize! * 10,
+            left: 0,
+            right: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                3,
+                (index) => AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: currentPage == index
+                      ? SizeConfig.defaultSize! * 2.5
+                      : SizeConfig.defaultSize! * 1.5,
+                  height: SizeConfig.defaultSize! * 1.5,
+                  decoration: BoxDecoration(
+                    color: currentPage == index
+                        ? KL1
+                        : const Color.fromARGB(255, 255, 255, 255).withOpacity(0.4),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           // Skip Button
           Positioned(
             top: MediaQuery.of(context).size.height * .1,
             right: 30,
             child: Text(
               'Skip',
-              style: TextStyle(
+              style: const TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 22,
                 color: Colors.amberAccent,
@@ -56,30 +74,42 @@ class _OnBordingViewBodyState extends State<OnBordingViewBody> {
             ),
           ),
 
-          // NEXT / START / نصوص أخرى حسب الصفحة
+          // BACK Button
           Positioned(
-            left: SizeConfig.defaultSize! * 10,
-            right: SizeConfig.defaultSize! * 10,
-            bottom: SizeConfig.defaultSize! * 10,
-
+            left: SizeConfig.defaultSize! * 5,
+            bottom: SizeConfig.defaultSize! * 5,
             child: CustomGeneralButton(
-              // 🔥 2) هنا نستخدم النص حسب رقم الصفحة
-              // السبب: currentPage يعطي رقم الصفحة، ونستخدمه للوصول للنص المناسب
-              text: buttonTexts[currentPage],
-
+              text: 'BACK',
               onTap: () {
-                // 🔥 3) إذا لسه ما وصلنا آخر صفحة → ننتقل للصفحة التالية
-                if (currentPage < 2) {
-                  _controller.nextPage(
+                if (currentPage > 0) {
+                  _controller.previousPage(
                     duration: const Duration(milliseconds: 400),
                     curve: Curves.easeInOut,
                   );
-                } else {
-                  // 🔥 4) إذا وصلنا آخر صفحة (START) → ننتقل لصفحة أخرى
-                  // هنا ضع التنقل للصفحة الرئيسية
-                  print("Go to Home Page");
                 }
               },
+            ),
+          ),
+
+          // NEXT Button
+          Positioned(
+            right: SizeConfig.defaultSize! * 5,
+            bottom: SizeConfig.defaultSize! * 5,
+            child: Opacity(
+              opacity: 0.7,
+              child: CustomGeneralButton(
+                text: 'NEXT',
+                onTap: () {
+                  if (currentPage < 2) {
+                    _controller.nextPage(
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeInOut,
+                    );
+                  } else {
+                    print("Go to Home Page");
+                  }
+                },
+              ),
             ),
           ),
         ],
